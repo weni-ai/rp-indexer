@@ -1,9 +1,10 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 → 1.1.0
-- Modified principles: IV. Explicit, Scoped Authorization (restored the base backend exception rule: open endpoints MUST use a dedicated, named permission instead of a network-boundary-only exemption; example reworded as a MUST on the `/metrics` verb set)
+- Version change: 1.1.0 → 1.1.1
+- Modified principles: none
 - Added sections: none
 - Removed sections: none
+- Modified sections: Technology Stack & Architecture Constraints (updated Language & Runtime from Go 1.23 to Go 1.27)
 - Follow-up TODOs: Constitution Check gap in code (not a constitution change): `server.go` registers `/metrics` via `r.Handle`, which accepts all HTTP methods and has no dedicated named permission; it does not yet comply with Principle IV.
 
 Provenance:
@@ -354,7 +355,7 @@ consumers and serves as release documentation aligned with SemVer expectations.
 
 ## Technology Stack & Architecture Constraints
 
-- **Language & Runtime**: Go 1.23 (`go.mod`), compiled as a single binary
+- **Language & Runtime**: Go 1.27 (`go.mod`), compiled as a single binary
   (`cmd/rp-indexer/main.go`).
 - **Data Stores**: PostgreSQL (`github.com/lib/pq`) as the authoritative source
   (`contacts_contact`) and Elasticsearch 7 (`github.com/olivere/elastic/v7`) as
@@ -396,4 +397,4 @@ All pull requests, code reviews, and implementation plans MUST verify compliance
 with this constitution (via Constitution Check in plans). `/speckit.analyze`
 treats any conflict with a `MUST` principle as `CRITICAL`.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 1.1.1 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
