@@ -1,3 +1,7 @@
+1.2.1
+----------
+ * chore: upgrade Go toolchain from 1.23 to 1.27
+
 1.2.0
 ----------
  * feat: index CTWA campaign source ids on contact documents for ctwa_source_id search
